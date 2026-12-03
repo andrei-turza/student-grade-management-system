@@ -1,4 +1,5 @@
 from Domain.course import Course
+from Validators.course_validator import CourseValidator
 
 
 class CoursesCtrl:
@@ -13,6 +14,7 @@ class CoursesCtrl:
         return: None
         """
         self.__repo = repo
+        self.__validator = CourseValidator()
         self.__course_id = 1
 
     def search_course(self, course_name):
@@ -35,9 +37,11 @@ class CoursesCtrl:
         type course_professor: str
         return: None
         """
+        course_name = self.__validator.validate_name(course_name)
+        course_professor = self.__validator.validate_professor_name(course_professor)
         course = Course(self.__course_id, course_name, course_professor)
-        self.__course_id += 1
         self.__repo.add_course(course)
+        self.__course_id += 1
 
     def modify_course_name(self, course_id, new_name):
         """Update the name of the course with the specified identifier.
@@ -48,6 +52,7 @@ class CoursesCtrl:
         type new_name: str
         return: None
         """
+        new_name = self.__validator.validate_name(new_name)
         self.__repo.modify_course_name(course_id, new_name)
 
     def modify_professor_name(self, course_id, new_professor):
@@ -59,6 +64,7 @@ class CoursesCtrl:
         type new_professor: str
         return: None
         """
+        new_professor = self.__validator.validate_professor_name(new_professor)
         self.__repo.modify_course_professor(course_id, new_professor)
 
     def delete_course(self, course_id):

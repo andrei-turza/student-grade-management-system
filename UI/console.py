@@ -118,14 +118,20 @@ class Console:
 
             if option == 1:
                 student_name = input("Please provide student name:")
-                self.__ctrl_student.add_student(student_name)
-                print(Fore.LIGHTGREEN_EX + f"Student {student_name} was added successfully!" + Fore.RESET)
+                try:
+                    self.__ctrl_student.add_student(student_name)
+                    print(Fore.LIGHTGREEN_EX + f"Student {student_name.strip()} was added successfully!" + Fore.RESET)
+                except ValueError as error:
+                    print(Fore.RED + f"Error: {error}" + Fore.RESET)
             if option == 2:
                 self.show_list_of_students()
                 student_id = self.read_integer("Please provide student id: ")
                 student_name = input("Please provide the new name for student:")
-                self.__ctrl_student.modify_student(student_id, student_name)
-                print(Fore.LIGHTGREEN_EX + "Student name was updated successfully!" + Fore.RESET)
+                try:
+                    self.__ctrl_student.modify_student(student_id, student_name)
+                    print(Fore.LIGHTGREEN_EX + "Student name was updated successfully!" + Fore.RESET)
+                except ValueError as error:
+                    print(Fore.RED + f"Error: {error}" + Fore.RESET)
             if option == 3:
                 self.show_list_of_students()
                 student_id = self.read_integer("Please provide student id: ")
@@ -134,8 +140,11 @@ class Console:
             if option == 4:
                 course_name = input("Please provide course name: ")
                 professor_name = input("Please provide professor name: ")
-                self.__ctrl_course.add_course(course_name, professor_name)
-                print(Fore.LIGHTGREEN_EX + f"The {course_name} course taught by professor {professor_name} has been added!" + Fore.RESET)
+                try:
+                    self.__ctrl_course.add_course(course_name, professor_name)
+                    print(Fore.LIGHTGREEN_EX + f"The {course_name.strip()} course taught by professor {professor_name.strip()} has been added!" + Fore.RESET)
+                except ValueError as error:
+                    print(Fore.RED + f"Error: {error}" + Fore.RESET)
             if option == 5:
                 self.show_list_of_courses()
                 course_id = self.read_integer("Please provide course id: ")
@@ -144,13 +153,19 @@ class Console:
 
                 if option2 == "Name" or option2 == "name" or option2 == "1":
                     new_name = input("Please provide the new name: ")
-                    self.__ctrl_course.modify_course_name(course_id, new_name)
-                    print(Fore.LIGHTGREEN_EX + "Course name was updated!" + Fore.RESET)
+                    try:
+                        self.__ctrl_course.modify_course_name(course_id, new_name)
+                        print(Fore.LIGHTGREEN_EX + "Course name was updated!" + Fore.RESET)
+                    except ValueError as error:
+                        print(Fore.RED + f"Error: {error}" + Fore.RESET)
 
                 if option2 == "Professor" or option2 == "professor" or option2 == "2":
                     new_professor = input("Please provide the new professor name: ")
-                    self.__ctrl_course.modify_professor_name(course_id, new_professor)
-                    print(Fore.LIGHTGREEN_EX + "Professor name for this course was updated" + Fore.RESET)
+                    try:
+                        self.__ctrl_course.modify_professor_name(course_id, new_professor)
+                        print(Fore.LIGHTGREEN_EX + "Professor name for this course was updated" + Fore.RESET)
+                    except ValueError as error:
+                        print(Fore.RED + f"Error: {error}" + Fore.RESET)
 
             if option == 6:
                 self.show_list_of_courses()

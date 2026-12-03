@@ -205,3 +205,37 @@ def test_get_grades_by_course_sorted():
         ("Andrei", 10),
         ("Ionut", 8),
     ]
+
+
+def test_grade_reports_keep_duplicate_students_and_courses_separate():
+    repo_students = RepoStudents()
+    repo_courses = RepoCourses()
+    repo_grades = RepoGrades()
+
+    ctrl_student = StudentCtrl(repo_students)
+    ctrl_course = CoursesCtrl(repo_courses)
+    ctrl_grades = GradeCtrl(repo_grades, repo_students, repo_courses)
+
+    ctrl_student.add_student("Alex")
+    ctrl_student.add_student("Alex")
+    ctrl_student.add_student("Bob")
+    ctrl_course.add_course("Algebra", "Professor 1")
+    ctrl_course.add_course("Algebra", "Professor 2")
+
+    ctrl_grades.add_grade(1, 1, 10)
+    ctrl_grades.add_grade(2, 1, 1)
+    ctrl_grades.add_grade(3, 2, 8)
+
+    assert ctrl_grades.get_top_20_percent_students() == [("Alex", 10.0)]
+    assert ctrl_grades.get_3_most_popular_courses() == [
+        ("Algebra", 2),
+        ("Algebra", 1),
+    ]
+    assert [
+        grade.get_student()
+        for grade in ctrl_grades.get_grades_by_course_sorted(1)
+    ] == ["Alex", "Alex"]
+    assert [
+        grade.get_student()
+        for grade in ctrl_grades.get_grades_by_course_sorted(2)
+    ] == ["Bob"]

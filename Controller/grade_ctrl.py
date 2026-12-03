@@ -1,6 +1,7 @@
 from datetime import date
 import math
 from Domain.grade import Grade
+from Validators.grade_validator import GradeValidator
 
 
 class GradeCtrl:
@@ -20,6 +21,7 @@ class GradeCtrl:
         self.__repo_grades = repo_grades
         self.__repo_students = repo_students
         self.__repo_courses = repo_courses
+        self.__validator = GradeValidator()
         self.__grade_id = 1
 
     def add_grade(self, student_id, course_id, grade_value):
@@ -33,10 +35,7 @@ class GradeCtrl:
         type grade_value: int
         return: None
         """
-        if not isinstance(grade_value, int) or isinstance(grade_value, bool):
-            raise ValueError("Grade must be an integer!")
-        if grade_value < 1 or grade_value > 10:
-            raise ValueError("Grade must be between 1 and 10!")
+        self.__validator.validate_assignment(student_id, course_id, grade_value)
 
         assigned_date = date.today()
         student_name = None
@@ -54,7 +53,15 @@ class GradeCtrl:
         if course_name is None:
             raise ValueError("Course does not exist!")
 
-        grade = Grade(student_name, course_name, grade_value, assigned_date, self.__grade_id)
+        grade = Grade(
+            student_name,
+            course_name,
+            grade_value,
+            assigned_date,
+            self.__grade_id,
+            student_id,
+            course_id,
+        )
         self.__grade_id += 1
         self.__repo_grades.add_grade(grade)
 
@@ -85,7 +92,9 @@ class GradeCtrl:
 
         filtered = []
         for grade in self.__repo_grades.get_grades():
-            if grade.get_course() == course_name:
+            if grade.get_course_id() == course_id or (
+                grade.get_course_id() is None and grade.get_course() == course_name
+            ):
                 filtered.append(grade)
         return sorted(filtered, key=lambda g: (g.get_student().lower(), g.get_grade()))
 
@@ -96,14 +105,21 @@ class GradeCtrl:
         """
         student_by_course = {}
         for grade in self.__repo_grades.get_grades():
-            course_name = grade.get_course()
-            student_name = grade.get_student()
-            if course_name not in student_by_course:
-                student_by_course[course_name] = set()
-            student_by_course[course_name].add(student_name)
+            course_key = grade.get_course_id()
+            if course_key is None:
+                course_key = grade.get_course()
+            student_key = grade.get_student_id()
+            if student_key is None:
+                student_key = grade.get_student()
+            if course_key not in student_by_course:
+                student_by_course[course_key] = {
+                    "name": grade.get_course(),
+                    "students": set(),
+                }
+            student_by_course[course_key]["students"].add(student_key)
         course_counts = []
-        for course_name, course_students in student_by_course.items():
-            course_counts.append((course_name, len(course_students)))
+        for course_data in student_by_course.values():
+            course_counts.append((course_data["name"], len(course_data["students"])))
         course_counts.sort(key=lambda item: (-item[1], item[0].lower()))
 
         if not course_counts:
@@ -122,13 +138,21 @@ class GradeCtrl:
         for grade_obj in self.__repo_grades.get_grades():
             student_name = grade_obj.get_student()
             grade_value = grade_obj.get_grade()
+            student_key = grade_obj.get_student_id()
+            if student_key is None:
+                student_key = student_name
 
-            if student_name not in grades_by_student:
-                grades_by_student[student_name] = []
-            grades_by_student[student_name].append(grade_value)
+            if student_key not in grades_by_student:
+                grades_by_student[student_key] = {
+                    "name": student_name,
+                    "grades": [],
+                }
+            grades_by_student[student_key]["grades"].append(grade_value)
 
         student_averages = []
-        for student_name, grades in grades_by_student.items():
+        for student_data in grades_by_student.values():
+            student_name = student_data["name"]
+            grades = student_data["grades"]
             avg_grade = sum(grades) / len(grades)
             student_averages.append((student_name, avg_grade))
 

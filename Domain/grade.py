@@ -13,7 +13,7 @@ class Grade:
     type grade_id: int
     """
 
-    def __init__(self, student, course, grade, date, grade_id):
+    def __init__(self, student, course, grade, date, grade_id, student_id=None, course_id=None):
         """Initialize a grade.
 
         student: The name of the student
@@ -33,6 +33,8 @@ class Grade:
         self.__grade = grade
         self.__date = date
         self.__grade_id = grade_id
+        self.__student_id = student_id
+        self.__course_id = course_id
 
     def get_student(self):
         """Return the student name.
@@ -73,3 +75,11 @@ class Grade:
         type return: int
         """
         return self.__grade_id
+
+    def get_student_id(self):
+        """Return the identifier of the student who received the grade."""
+        return self.__student_id
+
+    def get_course_id(self):
+        """Return the identifier of the course for this grade."""
+        return self.__course_id

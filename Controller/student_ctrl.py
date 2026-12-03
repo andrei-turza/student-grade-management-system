@@ -1,4 +1,5 @@
 from Domain.student import Student
+from Validators.student_validator import StudentValidator
 
 
 class StudentCtrl:
@@ -13,6 +14,7 @@ class StudentCtrl:
         return: None
         """
         self.__repo = repo
+        self.__validator = StudentValidator()
         max_id = 0
         for student in self.__repo.get_students():
             if student.get_id() > max_id:
@@ -38,9 +40,10 @@ class StudentCtrl:
         type student_name: str
         return: None
         """
+        student_name = self.__validator.validate_name(student_name)
         student = Student(self.__student_id, student_name)
-        self.__student_id += 1
         self.__repo.add_student(student)
+        self.__student_id += 1
 
     def delete_student(self, student_id):
         """Delete the student with the specified identifier.
@@ -60,6 +63,7 @@ class StudentCtrl:
         type student_new_name: str
         return: None
         """
+        student_new_name = self.__validator.validate_name(student_new_name)
         self.__repo.modify_student(student_id, student_new_name)
 
     def get_all(self):

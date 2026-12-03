@@ -34,20 +34,25 @@ if __name__ == "__main__":
         ctrl_course.add_course("Solving Problems", "Mircea Gabi")
 
     if len(list(repo_grades.get_grades())) == 0:
-        ctrl_grades.add_grade(1, 1, 9)
-        ctrl_grades.add_grade(1, 1, 7)
-        ctrl_grades.add_grade(1, 2, 8)
-        ctrl_grades.add_grade(3, 1, 10)
-        ctrl_grades.add_grade(3, 2, 9)
-        ctrl_grades.add_grade(4, 2, 7)
-        ctrl_grades.add_grade(5, 1, 6)
-        ctrl_grades.add_grade(5, 2, 5)
-        ctrl_grades.add_grade(6, 1, 10)
-        ctrl_grades.add_grade(7, 2, 8)
-        ctrl_grades.add_grade(7, 4, 9)
+        student_ids = {student.get_id() for student in repo_students.get_students()}
+        initial_grades = [
+            (1, 1, 9),
+            (1, 1, 7),
+            (1, 2, 8),
+            (3, 1, 10),
+            (3, 2, 9),
+            (4, 2, 7),
+            (5, 1, 6),
+            (5, 2, 5),
+            (6, 1, 10),
+            (7, 2, 8),
+            (7, 4, 9),
+        ]
+        for student_id, course_id, grade in initial_grades:
+            if student_id in student_ids:
+                ctrl_grades.add_grade(student_id, course_id, grade)
 
     ui = Console(ctrl_student, ctrl_course, ctrl_grades)
     ui.show()
-
 
 
