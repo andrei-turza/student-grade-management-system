@@ -99,31 +99,28 @@ class GradeCtrl:
         return sorted(filtered, key=lambda g: (g.get_student().lower(), g.get_grade()))
 
     def get_3_most_popular_courses(self):
-        """Return 3 most popular courses.
-        return list of tuples (course_name, course_students)
-        type return: list[tuple[str, list[Grade]]]
+        """Return the top 3 most popular courses by unique enrolled students.
+
+        return: List of tuples (course_name, student_count)
+        type return: list[tuple[str, int]]
         """
         student_by_course = {}
         for grade in self.__repo_grades.get_grades():
-            course_key = grade.get_course_id()
-            if course_key is None:
-                course_key = grade.get_course()
-            student_key = grade.get_student_id()
-            if student_key is None:
-                student_key = grade.get_student()
-            if course_key not in student_by_course:
-                student_by_course[course_key] = {
+            course_id = grade.get_course_id()
+            student_id = grade.get_student_id()
+
+            if course_id not in student_by_course:
+                student_by_course[course_id] = {
                     "name": grade.get_course(),
                     "students": set(),
                 }
-            student_by_course[course_key]["students"].add(student_key)
-        course_counts = []
-        for course_data in student_by_course.values():
-            course_counts.append((course_data["name"], len(course_data["students"])))
-        course_counts.sort(key=lambda item: (-item[1], item[0].lower()))
+            student_by_course[course_id]["students"].add(student_id)
 
-        if not course_counts:
-            return []
+        course_counts = [
+            (course_data["name"], len(course_data["students"]))
+            for course_data in student_by_course.values()
+        ]
+        course_counts.sort(key=lambda item: (-item[1], item[0].lower()))
 
         return course_counts[:3]
 
@@ -136,30 +133,20 @@ class GradeCtrl:
         grades_by_student = {}
 
         for grade_obj in self.__repo_grades.get_grades():
-            student_name = grade_obj.get_student()
-            grade_value = grade_obj.get_grade()
-            student_key = grade_obj.get_student_id()
-            if student_key is None:
-                student_key = student_name
+            student_id = grade_obj.get_student_id()
 
-            if student_key not in grades_by_student:
-                grades_by_student[student_key] = {
-                    "name": student_name,
+            if student_id not in grades_by_student:
+                grades_by_student[student_id] = {
+                    "name": grade_obj.get_student(),
                     "grades": [],
                 }
-            grades_by_student[student_key]["grades"].append(grade_value)
+            grades_by_student[student_id]["grades"].append(grade_obj.get_grade())
 
-        student_averages = []
-        for student_data in grades_by_student.values():
-            student_name = student_data["name"]
-            grades = student_data["grades"]
-            avg_grade = sum(grades) / len(grades)
-            student_averages.append((student_name, avg_grade))
-
+        student_averages = [
+            (student_data["name"], sum(student_data["grades"]) / len(student_data["grades"]))
+            for student_data in grades_by_student.values()
+        ]
         student_averages.sort(key=lambda item: (-item[1], item[0].lower()))
-
-        if not student_averages:
-            return []
 
         top_count = math.ceil(len(student_averages) * 0.2)
         return student_averages[:top_count]
