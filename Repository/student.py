@@ -33,8 +33,9 @@ class RepoStudents:
         type student_id: int
         return: None
         """
-        if student_id in self.__list_students:
-            del self.__list_students[student_id]
+        if student_id not in self.__list_students:
+            raise ValueError(f"Student with ID {student_id} does not exist!")
+        del self.__list_students[student_id]
 
     def modify_student(self, student_id, new_name):
         """Update the name of the student with the specified identifier.
@@ -45,8 +46,9 @@ class RepoStudents:
         type new_name: str
         return: None
         """
-        if student_id in self.__list_students:
-            self.__list_students[student_id].set_name(new_name)
+        if student_id not in self.__list_students:
+            raise ValueError(f"Student with ID {student_id} does not exist!")
+        self.__list_students[student_id].set_name(new_name)
 
     def search_student(self, student_name):
         """Search for a student by exact name.

@@ -10,9 +10,21 @@ def test_course_ctrl_empty():
     assert list(ctrl.get_all()) == []
     assert ctrl.search_course("Algebra") is None
 
-    ctrl.modify_course_name(1, "Geometry")
-    ctrl.modify_professor_name(1, "Ioana Pop")
-    ctrl.delete_course(1)
+    try:
+        ctrl.modify_course_name(1, "Geometry")
+        assert False
+    except ValueError:
+        assert True
+    try:
+        ctrl.modify_professor_name(1, "Ioana Pop")
+        assert False
+    except ValueError:
+        assert True
+    try:
+        ctrl.delete_course(1)
+        assert False
+    except ValueError:
+        assert True
     assert list(ctrl.get_all()) == []
 
 
@@ -89,8 +101,16 @@ def test_course_ctrl_modify_existing_and_nonexistent():
     assert ctrl.search_course("Algebra") is None
     assert ctrl.search_course("Geometry") == 1
 
-    ctrl.modify_course_name(999, "Inexistent")
-    ctrl.modify_professor_name(999, "Inexistent")
+    try:
+        ctrl.modify_course_name(999, "Inexistent")
+        assert False
+    except ValueError:
+        assert True
+    try:
+        ctrl.modify_professor_name(999, "Inexistent")
+        assert False
+    except ValueError:
+        assert True
     courses = list(ctrl.get_all())
     assert len(courses) == 2
     assert courses[0].get_name() == "Geometry"
@@ -110,8 +130,16 @@ def test_course_ctrl_delete_existing_and_nonexistent():
     assert courses[0].get_name() == "Calculus"
     assert ctrl.search_course("Algebra") is None
 
-    ctrl.delete_course(1)
-    ctrl.delete_course(999)
+    try:
+        ctrl.delete_course(1)
+        assert False
+    except ValueError:
+        assert True
+    try:
+        ctrl.delete_course(999)
+        assert False
+    except ValueError:
+        assert True
     assert len(list(ctrl.get_all())) == 1
 
     ctrl.delete_course(2)

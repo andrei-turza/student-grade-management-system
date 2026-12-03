@@ -30,9 +30,9 @@ class RepoCourses:
         type course_id: int
         return: None
         """
-        if course_id in self.__list_courses:
-            del self.__list_courses[course_id]
-
+        if course_id not in self.__list_courses:
+            raise ValueError(f"Course with ID {course_id} does not exist!")
+        del self.__list_courses[course_id]
 
 
     def modify_course_name(self, course_id, new_name):
@@ -44,8 +44,9 @@ class RepoCourses:
         type new_name: str
         return: None
         """
-        if course_id in self.__list_courses:
-            self.__list_courses[course_id].set_name(new_name)
+        if course_id not in self.__list_courses:
+            raise ValueError(f"Course with ID {course_id} does not exist!")
+        self.__list_courses[course_id].set_name(new_name)
 
     def modify_course_professor(self, course_id, new_professor):
         """Update the professor of the course with the specified identifier.
@@ -56,8 +57,9 @@ class RepoCourses:
         type new_professor: str
         return: None
         """
-        if course_id in self.__list_courses:
-            self.__list_courses[course_id].set_professor(new_professor)
+        if course_id not in self.__list_courses:
+            raise ValueError(f"Course with ID {course_id} does not exist!")
+        self.__list_courses[course_id].set_professor(new_professor)
 
     def search_course(self, course_name):
         """Search for a course by exact name.

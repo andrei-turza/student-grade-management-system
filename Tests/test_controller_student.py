@@ -10,8 +10,16 @@ def test_student_ctrl_empty():
     assert list(ctrl.get_all()) == []
     assert ctrl.search_student("Andrei") is None
 
-    ctrl.modify_student(1, "Andreea")
-    ctrl.delete_student(1)
+    try:
+        ctrl.modify_student(1, "Andreea")
+        assert False
+    except ValueError:
+        assert True
+    try:
+        ctrl.delete_student(1)
+        assert False
+    except ValueError:
+        assert True
     assert list(ctrl.get_all()) == []
 
 
@@ -68,7 +76,11 @@ def test_student_ctrl_modify_existing_and_nonexistent():
     assert ctrl.search_student("Andrei") is None
     assert ctrl.search_student("Andreea") == 1
 
-    ctrl.modify_student(99, "Necunoscut")
+    try:
+        ctrl.modify_student(99, "Necunoscut")
+        assert False
+    except ValueError:
+        assert True
     students = list(ctrl.get_all())
     assert len(students) == 2
     assert students[0].get_name() == "Andreea"
@@ -88,8 +100,16 @@ def test_student_ctrl_delete_existing_and_nonexistent():
     assert students[0].get_name() == "Andrei"
     assert ctrl.search_student("Ioan") is None
 
-    ctrl.delete_student(2)
-    ctrl.delete_student(999)
+    try:
+        ctrl.delete_student(2)
+        assert False
+    except ValueError:
+        assert True
+    try:
+        ctrl.delete_student(999)
+        assert False
+    except ValueError:
+        assert True
     assert len(list(ctrl.get_all())) == 1
 
     ctrl.delete_student(1)

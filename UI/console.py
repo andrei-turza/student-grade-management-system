@@ -135,8 +135,11 @@ class Console:
             if option == 3:
                 self.show_list_of_students()
                 student_id = self.read_integer("Please provide student id: ")
-                self.__ctrl_student.delete_student(student_id)
-                print(Fore.LIGHTGREEN_EX + "The student was deleted successfully!" + Fore.RESET)
+                try:
+                    self.__ctrl_student.delete_student(student_id)
+                    print(Fore.LIGHTGREEN_EX + "The student was deleted successfully!" + Fore.RESET)
+                except ValueError as error:
+                    print(Fore.RED + f"Error: {error}" + Fore.RESET)
             if option == 4:
                 course_name = input("Please provide course name: ")
                 professor_name = input("Please provide professor name: ")
@@ -170,8 +173,11 @@ class Console:
             if option == 6:
                 self.show_list_of_courses()
                 course_id = self.read_integer("Please provide course id: ")
-                self.__ctrl_course.delete_course(course_id)
-                print(Fore.LIGHTGREEN_EX + f"Course with id {course_id} was deleted successfully!" + Fore.RESET)
+                try:
+                    self.__ctrl_course.delete_course(course_id)
+                    print(Fore.LIGHTGREEN_EX + f"Course with id {course_id} was deleted successfully!" + Fore.RESET)
+                except ValueError as error:
+                    print(Fore.RED + f"Error: {error}" + Fore.RESET)
 
             if option == 7:
                 print("What do you want to search? \n 1. A student \n 2. A course")

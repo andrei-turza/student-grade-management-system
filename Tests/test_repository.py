@@ -13,8 +13,16 @@ def test_repo_students_empty():
     assert list(repo.get_students()) == []
     assert repo.search_student("Andrei") is None
 
-    repo.modify_student(1, "Andrei")
-    repo.delete_student(1)
+    try:
+        repo.modify_student(1, "Andrei")
+        assert False
+    except ValueError:
+        assert True
+    try:
+        repo.delete_student(1)
+        assert False
+    except ValueError:
+        assert True
     assert list(repo.get_students()) == []
 
 
@@ -49,7 +57,11 @@ def test_repo_students_modify_existing_and_nonexistent():
     assert students[0].get_name() == "Vasile"
     assert students[1].get_name() == "Ioan"
 
-    repo.modify_student(999, "Fantoma")
+    try:
+        repo.modify_student(999, "Fantoma")
+        assert False
+    except ValueError:
+        assert True
     students = list(repo.get_students())
     assert len(students) == 2
     assert students[0].get_name() == "Vasile"
@@ -67,8 +79,16 @@ def test_repo_students_delete_existing_and_nonexistent():
     assert students[0].get_id() == 2
     assert students[0].get_name() == "Ioan"
 
-    repo.delete_student(1)
-    repo.delete_student(999)
+    try:
+        repo.delete_student(1)
+        assert False
+    except ValueError:
+        assert True
+    try:
+        repo.delete_student(999)
+        assert False
+    except ValueError:
+        assert True
     assert len(list(repo.get_students())) == 1
 
     repo.delete_student(2)
@@ -99,9 +119,21 @@ def test_repo_courses_empty():
     assert list(repo.get_courses()) == []
     assert repo.search_course("Algebra") is None
 
-    repo.modify_course_name(1, "Logic")
-    repo.modify_course_professor(1, "Lupea")
-    repo.delete_course(1)
+    try:
+        repo.modify_course_name(1, "Logic")
+        assert False
+    except ValueError:
+        assert True
+    try:
+        repo.modify_course_professor(1, "Lupea")
+        assert False
+    except ValueError:
+        assert True
+    try:
+        repo.delete_course(1)
+        assert False
+    except ValueError:
+        assert True
     assert list(repo.get_courses()) == []
 
 
@@ -140,8 +172,16 @@ def test_repo_courses_modify_existing_and_nonexistent():
     assert courses[1].get_name() == "Calculus"
     assert courses[1].get_professor() == "Anca Grad"
 
-    repo.modify_course_name(999, "Inexistent")
-    repo.modify_course_professor(999, "Inexistent")
+    try:
+        repo.modify_course_name(999, "Inexistent")
+        assert False
+    except ValueError:
+        assert True
+    try:
+        repo.modify_course_professor(999, "Inexistent")
+        assert False
+    except ValueError:
+        assert True
     courses = list(repo.get_courses())
     assert len(courses) == 2
     assert courses[0].get_name() == "Logic"
@@ -159,8 +199,16 @@ def test_repo_courses_delete_existing_and_nonexistent():
     assert courses[0].get_id() == 2
     assert courses[0].get_name() == "Calculus"
 
-    repo.delete_course(1)
-    repo.delete_course(999)
+    try:
+        repo.delete_course(1)
+        assert False
+    except ValueError:
+        assert True
+    try:
+        repo.delete_course(999)
+        assert False
+    except ValueError:
+        assert True
     assert len(list(repo.get_courses())) == 1
 
     repo.delete_course(2)
